@@ -1,0 +1,1957 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЭТАП ЖИЗНИ // УЛИЧНЫЙ ФИНАЛ 90-Х</title>
+    <!-- Иконка вкладки браузера в уличном стиле 90-х -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23161211'/%3E%3Crect x='4' y='4' width='56' height='56' fill='none' stroke='%23d8cfc2' stroke-width='3'/%3E%3Cpolygon points='20,12 44,12 32,24' fill='%235c3a32'/%3E%3Cpolygon points='32,24 44,36 20,36' stroke='%23d8cfc2' stroke-width='3'/%3E%3Crect x='12' y='42' width='40' height='12' fill='%233d4435'/%3E%3C/svg%3E">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Шрифты для уличной кассетной и трафаретной типографики -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Rubik+Mono+One&family=VT323&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        street: ['"Rubik Mono One"', 'sans-serif'],
+                        tape: ['"VT323"', 'monospace'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        concrete: '#181513',
+                        slab: '#211c19',
+                        grit: '#38312c',
+                        chalk: '#a69d91',
+                        cassette: '#dcd3c6',
+                        pitch: '#110e0d',
+                        whiteout: '#e5ddd0',
+                        rust: '#633e35',
+                        rustdeep: '#4d3029',
+                        slate90: '#39464f',
+                        olive90: '#414938',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body {
+            background-color: #110e0d;
+            color: #dcd3c6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Кирпичный фон 90-х со смещением рядов, цементными швами, зернистостью и лёгкой виньеткой */
+        .brick-wall-backdrop {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-color: #171211;
+            background-image:
+                /* Лёгкая виньетка */
+                radial-gradient(ellipse at 50% 25%, rgba(36, 28, 25, 0.14) 0%, rgba(12, 10, 9, 0.72) 92%),
+                /* Лёгкая уличная зернистость */
+                repeating-linear-gradient(0deg, rgba(220, 211, 198, 0.02) 0px, rgba(220, 211, 198, 0.02) 1px, transparent 1px, transparent 3px),
+                /* Тусклый выцветший кирпичный оттенок и швы кладки со смещением на 44px */
+                linear-gradient(180deg, rgba(99, 62, 53, 0.2) 0%, rgba(20, 17, 15, 0.36) 100%),
+                linear-gradient(90deg, #0c0a09 4px, transparent 4px),
+                linear-gradient(90deg, #0c0a09 4px, transparent 4px),
+                linear-gradient(180deg, #0c0a09 4px, #241b19 4px, #1b1513 40px, #0c0a09 40px);
+            background-size:
+                100% 100%,
+                6px 6px,
+                88px 44px,
+                88px 44px,
+                88px 44px,
+                88px 44px;
+            background-position:
+                0 0,
+                0 0,
+                0 0,
+                0 0,
+                44px 22px,
+                0 0;
+        }
+
+        /* Двойные полосы олимпийки 90-х в приглушённых тонах */
+        .tracksuit-stripe-top {
+            border-top: 3px solid #dcd3c6;
+            box-shadow: inset 0 3px 0 #39464f, inset 0 6px 0 #633e35;
+        }
+
+        .stencil-card {
+            background-color: #1b1715;
+            border: 2px solid #dcd3c6;
+            box-shadow: 5px 5px 0px #4d3029;
+        }
+
+        .stencil-card-muted {
+            background-color: #151211;
+            border: 1px solid #39464f;
+            box-shadow: 4px 4px 0px #26211e;
+        }
+
+        .street-btn {
+            border: 2px solid #dcd3c6;
+            box-shadow: 3px 3px 0px #4d3029;
+            transition: transform 0.1s ease, background-color 0.15s ease, color 0.15s ease;
+            cursor: pointer;
+        }
+
+        .street-btn:hover:not(:disabled) {
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0px #39464f;
+        }
+
+        .street-btn:active:not(:disabled) {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px #4d3029;
+        }
+
+        /* Бегущая строка 90-х */
+        .street-ticker {
+            display: inline-block;
+            white-space: nowrap;
+            animation: tickerMove 22s linear infinite;
+        }
+        .street-ticker:hover {
+            animation-play-state: paused;
+        }
+        @keyframes tickerMove {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .page-transition {
+            animation: streetPop 0.2s ease-out forwards;
+        }
+        @keyframes streetPop {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Штрихкод на сертификате */
+        .cert-barcode {
+            height: 36px;
+            background-image: repeating-linear-gradient(
+                90deg,
+                #110e0d 0px, #110e0d 2px,
+                transparent 2px, transparent 4px,
+                #110e0d 4px, #110e0d 7px,
+                transparent 7px, transparent 8px,
+                #110e0d 8px, #110e0d 9px,
+                transparent 9px, transparent 12px
+            );
+        }
+
+        /* Кастомный скроллбар */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #110e0d; }
+        ::-webkit-scrollbar-thumb { background: #39464f; }
+        ::-webkit-scrollbar-thumb:hover { background: #633e35; }
+
+        /* Печать только сертификата */
+        @media print {
+            body * { visibility: hidden; }
+            #printable-certificate, #printable-certificate * { visibility: visible; }
+            #printable-certificate {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                margin: 0;
+                box-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-rust selection:text-cassette min-h-screen flex flex-col">
+
+    <!-- ФОНОВАЯ КИРПИЧНАЯ КЛАДКА С ВИНЬЕТКОЙ -->
+    <div class="brick-wall-backdrop" aria-hidden="true"></div>
+
+    <!-- УЛИЧНАЯ БЕГУЩАЯ СТРОКА 90-Х -->
+    <div class="relative z-20 bg-rustdeep text-cassette border-b-2 border-grit py-1.5 overflow-hidden text-xs font-extrabold uppercase tracking-widest">
+        <div class="street-ticker">
+            ★ РАЙОННЫЙ РЕЛИЗ 90-Х // «ЭТАП ЖИЗНИ» ЗАКРЫВАЕТ ВОПРОСЫ ЧЁТКО И БЕЗ БАЗАРА ★ КИРПИЧНЫЙ ДВОР, ВЫЦВЕТШИЕ ОЛИМПИЙКИ И ЧИСТЫЙ КЭШ ★ ЭКСТРЕННЫЙ ВЫЗОВ «SOS БРИГАДА» 24/7 ★ ПАСХАЛКА: 5 КЛИКОВ ПО ЛОГОТИПУ ★
+        </div>
+    </div>
+
+    <!-- 1. ШАПКА САЙТА -->
+    <header class="sticky top-0 z-40 bg-pitch/95 backdrop-blur-sm border-b-2 border-grit">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-2">
+                <!-- Логотип (5 быстрых кликов открывают пасхалку СТУДЕНТ-2026) -->
+                <button type="button" id="logo-easter-btn" onclick="handleLogoSecretClick()" class="flex items-center gap-3 group shrink-0 text-left" title="Нажми 5 раз быстро для секретного кода">
+                    <div class="w-10 h-10 bg-rust text-cassette flex items-center justify-center border-2 border-cassette group-hover:bg-slate90 transition-colors p-1.5">
+                        <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <line x1="32" y1="6" x2="32" y2="11" stroke="currentColor" stroke-width="3.5"/>
+                            <polygon points="20,11 44,11 32,23" fill="currentColor"/>
+                            <polygon points="32,23 44,35 20,35" stroke="currentColor" stroke-width="3"/>
+                            <rect x="20" y="39" width="24" height="4" fill="currentColor"/>
+                            <rect x="14" y="45" width="36" height="4" fill="currentColor"/>
+                            <rect x="8" y="51" width="48" height="6" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-street text-sm sm:text-base tracking-wider text-cassette uppercase block leading-none">ЭТАП ЖИЗНИ</span>
+                        <span class="font-tape text-sm tracking-widest text-chalk uppercase">РАЙОННЫЙ ФИНАЛ • 90-STYLE</span>
+                    </div>
+                </button>
+
+                <!-- Навигация по 6 разделам (Desktop) -->
+                <nav class="hidden xl:flex items-center space-x-1 text-xs uppercase tracking-wider font-extrabold">
+                    <a href="#home" data-route="home" onclick="return handleNavClick(event, 'home')" class="nav-link px-3 py-2 text-chalk hover:text-cassette transition-all">Главная</a>
+                    <a href="#tariffs" data-route="tariffs" onclick="return handleNavClick(event, 'tariffs')" class="nav-link px-3 py-2 text-chalk hover:text-cassette transition-all">Тарифы</a>
+                    <a href="#builder" data-route="builder" onclick="return handleNavClick(event, 'builder')" class="nav-link px-3 py-2 text-chalk hover:text-cassette transition-all">Конструктор</a>
+                    <a href="#catalog" data-route="catalog" onclick="return handleNavClick(event, 'catalog')" class="nav-link px-3 py-2 text-chalk hover:text-cassette transition-all flex items-center gap-1.5">
+                        <span>Каталог атрибутики</span>
+                        <span id="nav-cart-badge" class="hidden px-1.5 py-0.5 bg-cassette text-pitch text-[10px] font-black">0</span>
+                    </a>
+                    <a href="#faq" data-route="faq" onclick="return handleNavClick(event, 'faq')" class="nav-link px-3 py-2 text-chalk hover:text-cassette transition-all">FAQ и Документы</a>
+                    <a href="#booking" data-route="booking" onclick="return handleNavClick(event, 'booking')" class="nav-link px-3 py-2 text-chalk hover:text-cassette transition-all">Бронь и Сертификат</a>
+                </nav>
+
+                <!-- Кнопки справа: SOS Бригада, Корзина, Бургер -->
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="triggerEmergencyDispatch()" class="street-btn px-3 py-2 bg-rust hover:bg-rustdeep text-cassette font-black text-[10px] sm:text-xs uppercase tracking-wider flex items-center gap-1.5" title="Экстренный выезд бригады">
+                        <span class="w-2 h-2 bg-cassette animate-ping"></span>
+                        <span>SOS Бригада</span>
+                    </button>
+
+                    <a href="#catalog" onclick="return handleNavClick(event, 'catalog')" class="street-btn relative p-2.5 bg-slate90 text-cassette hover:bg-olive90" title="Корзина атрибутики">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                        <span id="header-cart-count" class="absolute -top-2 -right-2 w-4 h-4 bg-cassette text-pitch text-[10px] font-black flex items-center justify-center border border-pitch">0</span>
+                    </a>
+
+                    <button type="button" id="mobile-menu-btn" class="street-btn xl:hidden p-2 bg-concrete text-cassette hover:bg-slate90" aria-label="Меню">
+                        <svg id="burger-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                        <svg id="burger-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Мобильное меню -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-concrete border-t-2 border-grit px-4 py-4 space-y-2 text-xs font-extrabold uppercase tracking-wider">
+            <a href="#home" data-route="home" onclick="return handleNavClick(event, 'home')" class="mobile-nav-link block px-3 py-2.5 text-chalk hover:text-cassette">01 // Главная</a>
+            <a href="#tariffs" data-route="tariffs" onclick="return handleNavClick(event, 'tariffs')" class="mobile-nav-link block px-3 py-2.5 text-chalk hover:text-cassette">02 // Тарифы</a>
+            <a href="#builder" data-route="builder" onclick="return handleNavClick(event, 'builder')" class="mobile-nav-link block px-3 py-2.5 text-chalk hover:text-cassette">03 // Конструктор</a>
+            <a href="#catalog" data-route="catalog" onclick="return handleNavClick(event, 'catalog')" class="mobile-nav-link block px-3 py-2.5 text-chalk hover:text-cassette">04 // Каталог атрибутики</a>
+            <a href="#faq" data-route="faq" onclick="return handleNavClick(event, 'faq')" class="mobile-nav-link block px-3 py-2.5 text-chalk hover:text-cassette">05 // FAQ и Документы</a>
+            <a href="#booking" data-route="booking" onclick="return handleNavClick(event, 'booking')" class="mobile-nav-link block px-3 py-2.5 text-chalk hover:text-cassette">06 // Бронь и Сертификат</a>
+        </div>
+    </header>
+
+    <!-- ОСНОВНОЙ КОНТЕЙНЕР РАЗДЕЛОВ -->
+    <main class="relative z-10 flex-grow">
+
+        <!-- ===================================================================== -->
+        <!-- 2. ГЛАВНАЯ (#page-home) -->
+        <!-- ===================================================================== -->
+        <section id="page-home" class="page-view page-transition" style="display: block;">
+            <div class="pt-14 pb-16 lg:pt-20 lg:pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-b-2 border-grit">
+                <div class="stencil-card p-6 sm:p-12">
+                    <div class="inline-block px-3 py-1 bg-slate90 text-cassette font-tape text-lg sm:text-xl uppercase tracking-widest mb-6 border border-cassette/60">
+                        [ УЛИЧНЫЙ БАННЕР 90-Х • КИРПИЧНЫЙ КВАРТАЛ ]
+                    </div>
+
+                    <h1 class="font-street text-2xl sm:text-4xl lg:text-5xl text-cassette leading-tight mb-6 uppercase">
+                        Этап жизни — <br>
+                        <span class="bg-rust text-cassette px-2.5 py-0.5 inline-block mt-2 border border-cassette/50">
+                            финал без лишнего базара.
+                        </span>
+                    </h1>
+
+                    <p class="text-sm sm:text-lg text-cassette/90 max-w-3xl mb-8 leading-relaxed">
+                        Закрываем старые хвосты, долгие смены и шумные чаты в приглушённой уличной эстетике 90-х: выцветший кирпич, кассетный звук, стальной порядок и честная точка в нужном этапе.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row flex-wrap gap-3.5">
+                        <button type="button" onclick="navigateTo('builder')" class="street-btn px-6 py-4 bg-rust hover:bg-rustdeep text-cassette font-street text-xs uppercase text-center">
+                            Собрать расклад →
+                        </button>
+                        <button type="button" onclick="navigateTo('tariffs')" class="street-btn px-6 py-4 bg-slate90 hover:bg-olive90 text-cassette font-street text-xs uppercase text-center">
+                            Смотреть тарифы
+                        </button>
+                        <button type="button" onclick="navigateTo('booking')" class="street-btn px-6 py-4 bg-olive90 hover:bg-slate90 text-cassette font-street text-xs uppercase text-center">
+                            Бронь и Сертификат
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3 показателя: 100%, 0, 24/7 -->
+                <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="stencil-card-muted p-6">
+                        <div class="font-street text-3xl sm:text-4xl text-cassette mb-2">100%</div>
+                        <div class="text-xs font-black uppercase tracking-widest text-chalk mb-1">Тишина после релиза</div>
+                        <p class="text-xs text-cassette/80">Никаких лишних звонков, срочных правок и ночных писем после закрытия этапа.</p>
+                    </div>
+                    <div class="stencil-card-muted p-6">
+                        <div class="font-street text-3xl sm:text-4xl text-cassette mb-2">0</div>
+                        <div class="text-xs font-black uppercase tracking-widest text-chalk mb-1">Лишних обещаний</div>
+                        <p class="text-xs text-cassette/80">Чёткие условия, прозрачная смета и уважительное отношение к каждому этапу.</p>
+                    </div>
+                    <div class="stencil-card-muted p-6">
+                        <div class="font-street text-3xl sm:text-4xl text-cassette mb-2">24/7</div>
+                        <div class="text-xs font-black uppercase tracking-widest text-chalk mb-1">Дежурная смена</div>
+                        <p class="text-xs text-cassette/80">Круглосуточная поддержка, вызов «SOS Бригада» и бессрочная бронь сертификата.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Философия бренда -->
+            <div class="py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-b-2 border-grit">
+                <div class="mb-8">
+                    <span class="font-tape text-xl text-chalk uppercase tracking-widest">// ФИЛОСОФИЯ БРЕНДА</span>
+                    <h2 class="font-street text-2xl sm:text-3xl text-cassette mt-1 uppercase">Почему 90-е и приглушённый тон</h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <div class="stencil-card-muted p-6">
+                        <div class="font-tape text-lg text-cassette mb-2">[01 // КИРПИЧ И ШОВ]</div>
+                        <h3 class="font-bold text-base text-cassette uppercase mb-2">Фактура вместо глянца</h3>
+                        <p class="text-xs text-chalk leading-relaxed">Выцветший кирпич, пыльно-стальной и оливковый задают спокойный, честный тон без лишнего шума.</p>
+                    </div>
+                    <div class="stencil-card-muted p-6">
+                        <div class="font-tape text-lg text-cassette mb-2">[02 // КАССЕТНЫЙ РИТМ]</div>
+                        <h3 class="font-bold text-base text-cassette uppercase mb-2">Вовремя нажать «STOP»</h3>
+                        <p class="text-xs text-chalk leading-relaxed">Умение вовремя завершить затянувшийся сюжет освобождает место для нового хода.</p>
+                    </div>
+                    <div class="stencil-card-muted p-6">
+                        <div class="font-tape text-lg text-cassette mb-2">[03 // СВОЙ РАЙОН]</div>
+                        <h3 class="font-bold text-base text-cassette uppercase mb-2">Уважение к деталям</h3>
+                        <p class="text-xs text-chalk leading-relaxed">От скромного «Базового этапа» до «Режима бога» — каждый сценарий проработан до мелочей.</p>
+                    </div>
+                    <div class="stencil-card-muted p-6">
+                        <div class="font-tape text-lg text-cassette mb-2">[04 // БЕССРОЧНЫЙ БЛАНК]</div>
+                        <h3 class="font-bold text-base text-cassette uppercase mb-2">Свобода выбора момента</h3>
+                        <p class="text-xs text-chalk leading-relaxed">Сертификат оформляется заранее, а активируется тогда, когда вы сами решите поставить точку.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Интерактивный тест «Индекс выгорания» из 4 вопросов -->
+            <div class="py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-b-2 border-grit">
+                <div class="stencil-card p-6 sm:p-8">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                        <div>
+                            <span class="font-tape text-xl text-chalk uppercase tracking-widest">// ДИАГНОСТИКА РАЙОНА</span>
+                            <h2 class="font-street text-xl sm:text-2xl text-cassette mt-1 uppercase">Тест «Индекс выгорания» (4 вопроса)</h2>
+                        </div>
+                        <div class="p-3 bg-pitch border-2 border-cassette text-right">
+                            <div class="font-tape text-sm text-chalk uppercase">ИНДЕКС ВЫГОРАНИЯ:</div>
+                            <div id="burnout-percent-display" class="font-street text-2xl sm:text-3xl text-cassette">0%</div>
+                        </div>
+                    </div>
+
+                    <div id="burnout-quiz-container" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+                    <div class="mt-6 p-4 bg-pitch border-2 border-olive90 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <div id="burnout-verdict-title" class="font-street text-xs sm:text-sm text-cassette uppercase">Выберите ответы в 4 вопросах</div>
+                            <div id="burnout-recommendation-text" class="text-xs text-chalk mt-1">Рекомендуемый тариф подставится автоматически.</div>
+                        </div>
+                        <button type="button" onclick="transferBurnoutTariffToBooking()" class="street-btn px-4 py-3 bg-rust hover:bg-rustdeep text-cassette font-street text-[10px] uppercase shrink-0">
+                            Перенести тариф в бронь →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Отзывы родственников -->
+            <div class="py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+                    <div>
+                        <span class="font-tape text-xl text-chalk uppercase tracking-widest">// СЕМЕЙНЫЙ АРХИВ</span>
+                        <h2 class="font-street text-2xl sm:text-3xl text-cassette mt-1 uppercase">Отзывы родственников</h2>
+                    </div>
+                    <button type="button" onclick="navigateTo('booking')" class="text-xs font-extrabold uppercase tracking-widest text-cassette underline underline-offset-4 hover:text-chalk text-left">
+                        Перейти к бронированию →
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="stencil-card-muted p-6 flex flex-col justify-between">
+                        <p class="text-xs sm:text-sm text-cassette/90 italic leading-relaxed mb-6">
+                            «Оформили брату “Продвинутый финал” на закрытие тяжёлого проекта. Всё прошло спокойно, собранно и с редким чувством такта».
+                        </p>
+                        <div class="pt-3 border-t border-grit flex items-center justify-between">
+                            <span class="text-xs font-black text-cassette uppercase">Тётя Галя, старшая сестра</span>
+                            <span class="font-tape text-base px-2 py-0.5 bg-rust text-cassette">PRO</span>
+                        </div>
+                    </div>
+
+                    <div class="stencil-card-muted p-6 flex flex-col justify-between">
+                        <p class="text-xs sm:text-sm text-cassette/90 italic leading-relaxed mb-6">
+                            «Купили сыну сертификат на “Легендарный уход”. Приятно, что даже в шутливой форме 90-х сохраняется тепло и порядок».
+                        </p>
+                        <div class="pt-3 border-t border-grit flex items-center justify-between">
+                            <span class="text-xs font-black text-cassette uppercase">Николай Иванович, отец</span>
+                            <span class="font-tape text-base px-2 py-0.5 bg-slate90 text-cassette">ELITE</span>
+                        </div>
+                    </div>
+
+                    <div class="stencil-card-muted p-6 flex flex-col justify-between">
+                        <p class="text-xs sm:text-sm text-cassette/90 italic leading-relaxed mb-6">
+                            «Подарили кузине на окончание долгой эпопеи. Сертификат распечатали, подписали и повесили как напоминание о праве на отдых».
+                        </p>
+                        <div class="pt-3 border-t border-grit flex items-center justify-between">
+                            <span class="text-xs font-black text-cassette uppercase">Двоюродный брат Артём</span>
+                            <span class="font-tape text-base px-2 py-0.5 bg-olive90 text-cassette">СЕМЬЯ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 3. ТАРИФЫ (#page-tariffs) -->
+        <!-- ===================================================================== -->
+        <section id="page-tariffs" class="page-view py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto" style="display: none;">
+            <div class="mb-12">
+                <span class="font-tape text-xl text-chalk uppercase tracking-widest">// ПРАЙС-ЛИСТ РАЙОНА</span>
+                <h1 class="font-street text-2xl sm:text-4xl text-cassette mt-1 mb-3 uppercase">Тарифы «Этапа жизни»</h1>
+                <p class="text-xs sm:text-sm text-chalk max-w-2xl">Четыре уровня завершения этапа — от тихого минимализма до масштабного уличного монумента.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mb-14">
+                <!-- Базовый этап -->
+                <div class="stencil-card-muted p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2 py-0.5 bg-slab border border-grit font-tape text-base text-cassette">01 // СТАРТ</span>
+                            <span class="font-tape text-base text-chalk">BASE</span>
+                        </div>
+                        <h3 class="font-street text-lg text-cassette mb-2 uppercase">Базовый этап</h3>
+                        <p class="text-xs text-chalk mb-5">Лаконичный уход в оффлайн без лишней суеты и переплат.</p>
+                        <div class="pb-4 mb-5 border-b border-grit">
+                            <span class="font-street text-2xl text-cassette">9 990 ₽</span>
+                            <span class="block text-[11px] text-chalk mt-1">Разовый расчёт</span>
+                        </div>
+                        <ul class="space-y-2.5 text-xs text-cassette/90 mb-7">
+                            <li>▸ Короб из плотного картона</li>
+                            <li>▸ Кассета с тихой мелодией</li>
+                            <li>▸ Постный паёк для своих</li>
+                            <li>▸ Статус «Вне сети»</li>
+                        </ul>
+                    </div>
+                    <button type="button" onclick="selectTariffAndBook('Базовый этап', 9990)" class="street-btn w-full py-3 px-4 bg-slate90 hover:bg-olive90 text-cassette font-street text-[11px] uppercase">
+                        Выбрать тариф
+                    </button>
+                </div>
+
+                <!-- Продвинутый финал -->
+                <div class="stencil-card p-6 flex flex-col justify-between relative">
+                    <div class="absolute -top-3.5 right-4 px-2.5 py-0.5 bg-rust text-cassette font-street text-[10px] uppercase border border-cassette/60">
+                        ВЫБОР РАЙОНА
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2 py-0.5 bg-rust text-cassette font-tape text-base font-bold">02 // ПРО</span>
+                            <span class="font-tape text-base text-chalk">PRO</span>
+                        </div>
+                        <h3 class="font-street text-lg text-cassette mb-2 uppercase">Продвинутый финал</h3>
+                        <p class="text-xs text-chalk mb-5">Основательный расклад с выдержкой и аккуратным закрытием хвостов.</p>
+                        <div class="pb-4 mb-5 border-b border-grit">
+                            <span class="font-street text-2xl text-cassette">69 000 ₽</span>
+                            <span class="block text-[11px] text-chalk mt-1">Полный базовый пакет</span>
+                        </div>
+                        <ul class="space-y-2.5 text-xs text-cassette/90 mb-7">
+                            <li>▸ Корпус из тёмного выдержанного дуба</li>
+                            <li>▸ Два траурно-уличных венка</li>
+                            <li>▸ Распорядитель с выдержанным тембром</li>
+                            <li>▸ Очистка истории браузера (1 устр.)</li>
+                        </ul>
+                    </div>
+                    <button type="button" onclick="selectTariffAndBook('Продвинутый финал', 69000)" class="street-btn w-full py-3 px-4 bg-rust hover:bg-rustdeep text-cassette font-street text-[11px] uppercase">
+                        Выбрать тариф
+                    </button>
+                </div>
+
+                <!-- Легендарный уход -->
+                <div class="stencil-card-muted p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2 py-0.5 bg-slab border border-grit font-tape text-base text-cassette">03 // ЭЛИТ</span>
+                            <span class="font-tape text-base text-chalk">ELITE</span>
+                        </div>
+                        <h3 class="font-street text-lg text-cassette mb-2 uppercase">Легендарный уход</h3>
+                        <p class="text-xs text-chalk mb-5">Выразительная постановка 90-х с басами, трансляцией и драмой.</p>
+                        <div class="pb-4 mb-5 border-b border-grit">
+                            <span class="font-street text-2xl text-cassette">420 000 ₽</span>
+                            <span class="block text-[11px] text-chalk mt-1">Расширенный сценарий</span>
+                        </div>
+                        <ul class="space-y-2.5 text-xs text-cassette/90 mb-7">
+                            <li>▸ Карбоновый корпус с защитой</li>
+                            <li>▸ Три плакальщицы в тёмном</li>
+                            <li>▸ Прямой эфир для отсутствующих</li>
+                            <li>▸ QR-код с памятным миксом</li>
+                        </ul>
+                    </div>
+                    <button type="button" onclick="selectTariffAndBook('Легендарный уход', 420000)" class="street-btn w-full py-3 px-4 bg-slate90 hover:bg-olive90 text-cassette font-street text-[11px] uppercase">
+                        Выбрать тариф
+                    </button>
+                </div>
+
+                <!-- Режим бога -->
+                <div class="stencil-card-muted p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-2 py-0.5 bg-olive90 text-cassette font-tape text-base font-bold">04 // VIP</span>
+                            <span class="font-tape text-base text-chalk">GOD</span>
+                        </div>
+                        <h3 class="font-street text-lg text-cassette mb-2 uppercase">Режим бога</h3>
+                        <p class="text-xs text-chalk mb-5">Максимальный размах, обсидиановый монолит и полная хроника.</p>
+                        <div class="pb-4 mb-5 border-b border-grit">
+                            <span class="font-street text-2xl text-cassette">1 990 000 ₽</span>
+                            <span class="block text-[11px] text-chalk mt-1">VIP-сопровождение 24/7</span>
+                        </div>
+                        <ul class="space-y-2.5 text-xs text-cassette/90 mb-7">
+                            <li>▸ Монолит из тёмного обсидиана</li>
+                            <li>▸ Вечерний салют над кварталом</li>
+                            <li>▸ Зачистка всех цифровых следов</li>
+                            <li>▸ Автоответчик-двойник на 5 лет</li>
+                        </ul>
+                    </div>
+                    <button type="button" onclick="selectTariffAndBook('Режим бога', 1990000)" class="street-btn w-full py-3 px-4 bg-olive90 hover:bg-slate90 text-cassette font-street text-[11px] uppercase">
+                        Выбрать тариф
+                    </button>
+                </div>
+            </div>
+
+            <!-- Сравнительная таблица -->
+            <div class="stencil-card overflow-hidden">
+                <div class="p-5 sm:p-6 border-b-2 border-grit bg-rustdeep">
+                    <h2 class="font-street text-lg sm:text-xl text-cassette uppercase">Сравнительная таблица тарифов</h2>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="border-b-2 border-grit bg-slab text-cassette uppercase">
+                                <th class="py-3.5 px-5 font-black">Параметр</th>
+                                <th class="py-3.5 px-4 font-black text-center">Базовый этап</th>
+                                <th class="py-3.5 px-4 font-black text-center">Продвинутый финал</th>
+                                <th class="py-3.5 px-4 font-black text-center">Легендарный уход</th>
+                                <th class="py-3.5 px-4 font-black text-center">Режим бога</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-grit text-cassette/90">
+                            <tr>
+                                <td class="py-3.5 px-5 font-bold text-cassette">Стоимость</td>
+                                <td class="py-3.5 px-4 text-center">9 990 ₽</td>
+                                <td class="py-3.5 px-4 text-center">69 000 ₽</td>
+                                <td class="py-3.5 px-4 text-center">420 000 ₽</td>
+                                <td class="py-3.5 px-4 text-center font-black text-cassette">1 990 000 ₽</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3.5 px-5 font-bold text-cassette">Исполнение корпуса</td>
+                                <td class="py-3.5 px-4 text-center">Картон</td>
+                                <td class="py-3.5 px-4 text-center">Тёмный дуб</td>
+                                <td class="py-3.5 px-4 text-center">Карбон</td>
+                                <td class="py-3.5 px-4 text-center text-cassette">Обсидиан</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3.5 px-5 font-bold text-cassette">Очистка истории браузера</td>
+                                <td class="py-3.5 px-4 text-center text-chalk">—</td>
+                                <td class="py-3.5 px-4 text-center text-cassette">✓ 1 устройство</td>
+                                <td class="py-3.5 px-4 text-center text-cassette">✓ Все устройства</td>
+                                <td class="py-3.5 px-4 text-center text-cassette">✓ Тотальная</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3.5 px-5 font-bold text-cassette">Плакальщицы и салют</td>
+                                <td class="py-3.5 px-4 text-center text-chalk">—</td>
+                                <td class="py-3.5 px-4 text-center text-chalk">—</td>
+                                <td class="py-3.5 px-4 text-center text-cassette">✓ 3 актрисы</td>
+                                <td class="py-3.5 px-4 text-center text-cassette">✓ Хор + Салют</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3.5 px-5 font-bold text-cassette">Бессрочный сертификат</td>
+                                <td class="py-3.5 px-4 text-center text-cassette">✓</td>
+                                <td class="py-3.5 px-4 text-center text-cassette">✓</td>
+                                <td class="py-3.5 px-4 text-center text-cassette">✓</td>
+                                <td class="py-3.5 px-4 text-center text-cassette">✓</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 4. КОНСТРУКТОР (#page-builder) + WEB AUDIO СИНТЕЗАТОР -->
+        <!-- ===================================================================== -->
+        <section id="page-builder" class="page-view py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto" style="display: none;">
+            <div class="mb-10">
+                <span class="font-tape text-xl text-chalk uppercase tracking-widest">// СБОРКА ПОД СЕБЯ</span>
+                <h1 class="font-street text-2xl sm:text-4xl text-cassette mt-1 mb-3 uppercase">Конструктор этапа</h1>
+                <p class="text-xs sm:text-sm text-chalk max-w-2xl">Выберите бокс, саундтрек с прослушиванием через синтезатор и дополнительные опции.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div class="lg:col-span-7 stencil-card-muted p-6 sm:p-8 space-y-7">
+                    <!-- Выбор бокса -->
+                    <div>
+                        <label class="block font-street text-xs text-cassette uppercase mb-3">1. Выбор бокса</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="builder-box" value="5000" data-name="Бокс «Картон 90-х»" class="peer sr-only" checked onchange="updateBuilder()">
+                                <div class="p-3.5 bg-slab border-2 border-grit peer-checked:bg-rust peer-checked:text-cassette peer-checked:border-cassette transition-all">
+                                    <div class="flex justify-between font-bold text-xs uppercase">
+                                        <span>Бокс «Картон»</span>
+                                        <span class="font-tape text-base">5 000 ₽</span>
+                                    </div>
+                                    <div class="text-[11px] opacity-80 mt-1">Лёгкий и скромный вариант</div>
+                                </div>
+                            </label>
+
+                            <label class="cursor-pointer">
+                                <input type="radio" name="builder-box" value="48000" data-name="Бокс «Тёмный дуб»" class="peer sr-only" onchange="updateBuilder()">
+                                <div class="p-3.5 bg-slab border-2 border-grit peer-checked:bg-rust peer-checked:text-cassette peer-checked:border-cassette transition-all">
+                                    <div class="flex justify-between font-bold text-xs uppercase">
+                                        <span>Бокс «Тёмный дуб»</span>
+                                        <span class="font-tape text-base">48 000 ₽</span>
+                                    </div>
+                                    <div class="text-[11px] opacity-80 mt-1">Классика с выдержкой</div>
+                                </div>
+                            </label>
+
+                            <label class="cursor-pointer">
+                                <input type="radio" name="builder-box" value="165000" data-name="Бокс «Карбон»" class="peer sr-only" onchange="updateBuilder()">
+                                <div class="p-3.5 bg-slab border-2 border-grit peer-checked:bg-slate90 peer-checked:text-cassette peer-checked:border-cassette transition-all">
+                                    <div class="flex justify-between font-bold text-xs uppercase">
+                                        <span>Бокс «Карбон»</span>
+                                        <span class="font-tape text-base">165 000 ₽</span>
+                                    </div>
+                                    <div class="text-[11px] opacity-80 mt-1">Современный жёсткий контур</div>
+                                </div>
+                            </label>
+
+                            <label class="cursor-pointer">
+                                <input type="radio" name="builder-box" value="490000" data-name="Бокс «Обсидиан»" class="peer sr-only" onchange="updateBuilder()">
+                                <div class="p-3.5 bg-slab border-2 border-grit peer-checked:bg-olive90 peer-checked:text-cassette peer-checked:border-cassette transition-all">
+                                    <div class="flex justify-between font-bold text-xs uppercase">
+                                        <span>Бокс «Обсидиан»</span>
+                                        <span class="font-tape text-base">490 000 ₽</span>
+                                    </div>
+                                    <div class="text-[11px] opacity-80 mt-1">Тяжёлый монументальный камень</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Саундтрек + «▶ Прослушать» -->
+                    <div>
+                        <label for="builder-music" class="block font-street text-xs text-cassette uppercase mb-3">2. Саундтрек</label>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <select id="builder-music" onchange="updateBuilder()" class="flex-1 p-3.5 bg-pitch border-2 border-grit text-cassette text-xs font-bold focus:outline-none focus:border-cassette">
+                                <option value="0" data-sound="silence" data-name="Тишина">Тишина — 0 ₽</option>
+                                <option value="3000" data-sound="trombone" data-name="Грустный тромбон">Грустный тромбон — 3 000 ₽</option>
+                                <option value="5000" data-sound="winxp" data-name="Windows XP">Windows XP — 5 000 ₽</option>
+                                <option value="25000" data-sound="phonk" data-name="Фонк">Фонк — 25 000 ₽</option>
+                                <option value="85000" data-sound="orchestra" data-name="Оркестр">Оркестр — 85 000 ₽</option>
+                            </select>
+                            <button type="button" onclick="playBuilderSoundtrack()" class="street-btn px-4 py-3.5 bg-slate90 hover:bg-olive90 text-cassette font-street text-[10px] uppercase shrink-0">
+                                ▶ Прослушать
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Доп. опции -->
+                    <div>
+                        <label class="block font-street text-xs text-cassette uppercase mb-3">3. Дополнительные опции</label>
+                        <div class="space-y-2.5">
+                            <label class="flex items-center justify-between p-3.5 bg-slab border border-grit hover:border-cassette cursor-pointer">
+                                <div class="flex items-center gap-3">
+                                    <input type="checkbox" class="builder-addon w-4 h-4 accent-[#633e35]" value="15000" data-name="Очистка истории браузера" onchange="updateBuilder()">
+                                    <span class="text-xs font-bold text-cassette">Очистка истории браузера</span>
+                                </div>
+                                <span class="font-tape text-base text-cassette">+15 000 ₽</span>
+                            </label>
+
+                            <label class="flex items-center justify-between p-3.5 bg-slab border border-grit hover:border-cassette cursor-pointer">
+                                <div class="flex items-center gap-3">
+                                    <input type="checkbox" class="builder-addon w-4 h-4 accent-[#633e35]" value="19000" data-name="Автоответчик в чатах" onchange="updateBuilder()">
+                                    <span class="text-xs font-bold text-cassette">Автоответчик в чатах</span>
+                                </div>
+                                <span class="font-tape text-base text-cassette">+19 000 ₽</span>
+                            </label>
+
+                            <label class="flex items-center justify-between p-3.5 bg-slab border border-grit hover:border-cassette cursor-pointer">
+                                <div class="flex items-center gap-3">
+                                    <input type="checkbox" class="builder-addon w-4 h-4 accent-[#633e35]" value="24000" data-name="Плакальщицы" onchange="updateBuilder()">
+                                    <span class="text-xs font-bold text-cassette">Плакальщицы в уличном стиле</span>
+                                </div>
+                                <span class="font-tape text-base text-cassette">+24 000 ₽</span>
+                            </label>
+
+                            <label class="flex items-center justify-between p-3.5 bg-slab border border-grit hover:border-cassette cursor-pointer">
+                                <div class="flex items-center gap-3">
+                                    <input type="checkbox" class="builder-addon w-4 h-4 accent-[#633e35]" value="12000" data-name="QR-код на плите" onchange="updateBuilder()">
+                                    <span class="text-xs font-bold text-cassette">QR-код на плите с треком</span>
+                                </div>
+                                <span class="font-tape text-base text-cassette">+12 000 ₽</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Правая колонка: смета и перенос -->
+                <div class="lg:col-span-5">
+                    <div class="sticky top-28 stencil-card p-6 sm:p-7 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between pb-3 mb-4 border-b-2 border-grit">
+                                <span class="font-street text-xs text-cassette uppercase">Ваша сборка</span>
+                                <span class="font-tape text-base px-2 py-0.5 bg-olive90 text-cassette">РАСЧЁТ</span>
+                            </div>
+                            <div id="builder-summary-list" class="space-y-2 text-xs text-cassette/90 mb-5 min-h-[120px]"></div>
+                            <div class="p-3.5 bg-pitch border border-grit mb-6">
+                                <div class="font-tape text-sm text-chalk uppercase mb-1">Комментарий бюро:</div>
+                                <p id="builder-director-note" class="text-xs text-cassette italic"></p>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex items-baseline justify-between pt-4 mb-5 border-t-2 border-grit">
+                                <span class="text-xs font-black uppercase text-chalk">Итого:</span>
+                                <span id="builder-total-price" class="font-street text-2xl sm:text-3xl text-cassette">5 000 ₽</span>
+                            </div>
+                            <button type="button" onclick="transferBuilderToCertificate()" class="street-btn w-full py-3.5 px-5 bg-rust hover:bg-rustdeep text-cassette font-street text-xs uppercase">
+                                Перенести сборку в сертификат →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 5. КАТАЛОГ АТРИБУТИКИ (#page-catalog) -->
+        <!-- ===================================================================== -->
+        <section id="page-catalog" class="page-view py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto" style="display: none;">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10">
+                <div>
+                    <span class="font-tape text-xl text-chalk uppercase tracking-widest">// АРТЕФАКТЫ И МЕРЧ</span>
+                    <h1 class="font-street text-2xl sm:text-4xl text-cassette mt-1 mb-2 uppercase">Каталог атрибутики</h1>
+                    <p class="text-xs sm:text-sm text-chalk">6 позиций с векторными иконками, фильтрацией и переносом в сертификат.</p>
+                </div>
+
+                <div class="flex flex-wrap gap-2" id="catalog-filters">
+                    <button type="button" onclick="filterCatalog('all')" data-cat="all" class="filter-btn street-btn px-3.5 py-2 bg-rust text-cassette font-black text-xs uppercase">Все</button>
+                    <button type="button" onclick="filterCatalog('monuments')" data-cat="monuments" class="filter-btn street-btn px-3.5 py-2 bg-slab text-chalk hover:text-cassette font-black text-xs uppercase">Плиты</button>
+                    <button type="button" onclick="filterCatalog('textile')" data-cat="textile" class="filter-btn street-btn px-3.5 py-2 bg-slab text-chalk hover:text-cassette font-black text-xs uppercase">Одежда</button>
+                    <button type="button" onclick="filterCatalog('digital')" data-cat="digital" class="filter-btn street-btn px-3.5 py-2 bg-slab text-chalk hover:text-cassette font-black text-xs uppercase">Цифра</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div id="catalog-grid" class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6"></div>
+
+                <!-- Корзина -->
+                <div class="lg:col-span-4 sticky top-28 stencil-card p-6">
+                    <div class="flex items-center justify-between pb-3 mb-4 border-b-2 border-grit">
+                        <h2 class="font-street text-sm text-cassette uppercase">Корзина</h2>
+                        <span id="cart-items-badge" class="font-tape text-lg px-2 py-0.5 bg-slate90 border border-grit text-cassette">0 шт.</span>
+                    </div>
+                    <div id="cart-items-container" class="space-y-2.5 mb-5 min-h-[120px] max-h-[320px] overflow-y-auto">
+                        <div class="text-xs text-chalk text-center py-8">Корзина пока пуста.</div>
+                    </div>
+                    <div class="pt-4 border-t-2 border-grit space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-black uppercase text-chalk">Итого:</span>
+                            <span id="cart-total-price" class="font-street text-xl text-cassette">0 ₽</span>
+                        </div>
+                        <button type="button" onclick="checkoutCartToCertificate()" id="checkout-cart-btn" disabled class="street-btn w-full py-3.5 px-4 bg-rust hover:bg-rustdeep text-cassette disabled:opacity-35 disabled:pointer-events-none font-street text-[11px] uppercase">
+                            Перенести заказ в сертификат →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 6. FAQ И ДОКУМЕНТЫ (#page-faq) -->
+        <!-- ===================================================================== -->
+        <section id="page-faq" class="page-view py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto" style="display: none;">
+            <div class="mb-12">
+                <span class="font-tape text-xl text-chalk uppercase tracking-widest">// СПРАВОЧНИК</span>
+                <h1 class="font-street text-2xl sm:text-4xl text-cassette mt-1 mb-3 uppercase">FAQ и Документы</h1>
+                <p class="text-xs sm:text-sm text-chalk">Ответы на главные вопросы и официальные регламенты агентства.</p>
+            </div>
+
+            <div class="space-y-3 mb-14" id="faq-accordion">
+                <div class="stencil-card-muted overflow-hidden">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full p-5 text-left flex items-center justify-between gap-4 hover:bg-slab transition-colors">
+                        <span class="font-bold text-sm text-cassette uppercase">1. Какие гарантии предоставляет «Этап жизни»?</span>
+                        <span class="faq-icon font-street text-lg text-cassette">+</span>
+                    </button>
+                    <div class="faq-content hidden px-5 pb-5 pt-3 border-t border-grit text-xs sm:text-sm text-cassette/90 leading-relaxed">
+                        Гарантируем чёткое закрытие выбранного этапа, соблюдение сценария и полное право на информационную тишину.
+                    </div>
+                </div>
+
+                <div class="stencil-card-muted overflow-hidden">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full p-5 text-left flex items-center justify-between gap-4 hover:bg-slab transition-colors">
+                        <span class="font-bold text-sm text-cassette uppercase">2. Как работает рассрочка на оформление брони?</span>
+                        <span class="faq-icon font-street text-lg text-cassette">+</span>
+                    </button>
+                    <div class="faq-content hidden px-5 pb-5 pt-3 border-t border-grit text-xs sm:text-sm text-cassette/90 leading-relaxed">
+                        Бронирование можно разделить на комфортные платежи без скрытых комиссий до момента активации сертификата.
+                    </div>
+                </div>
+
+                <div class="stencil-card-muted overflow-hidden">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full p-5 text-left flex items-center justify-between gap-4 hover:bg-slab transition-colors">
+                        <span class="font-bold text-sm text-cassette uppercase">3. Можно ли перенести дату или поменять расклад?</span>
+                        <span class="faq-icon font-street text-lg text-cassette">+</span>
+                    </button>
+                    <div class="faq-content hidden px-5 pb-5 pt-3 border-t border-grit text-xs sm:text-sm text-cassette/90 leading-relaxed">
+                        Сертификат действует бессрочно — дату и конфигурацию легко скорректировать в любой момент.
+                    </div>
+                </div>
+
+                <div class="stencil-card-muted overflow-hidden">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full p-5 text-left flex items-center justify-between gap-4 hover:bg-slab transition-colors">
+                        <span class="font-bold text-sm text-cassette uppercase">4. Как происходит очистка истории браузера и вкладок?</span>
+                        <span class="faq-icon font-street text-lg text-cassette">+</span>
+                    </button>
+                    <div class="faq-content hidden px-5 pb-5 pt-3 border-t border-grit text-xs sm:text-sm text-cassette/90 leading-relaxed">
+                        По сигналу «SOS Бригада» запускается сценарий закрытия лишних вкладок и символической зачистки следов.
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="font-street text-xl text-cassette mb-5 uppercase">Документы агентства</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="stencil-card-muted p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="font-tape text-base text-chalk mb-1">РЕГЛАМЕНТ №01 // 2026</div>
+                        <h3 class="font-bold text-base text-cassette uppercase mb-2">Публичная оферта на вечность</h3>
+                        <p class="text-xs text-chalk mb-5">Полный текст условий оформления и исполнения бессрочного сертификата.</p>
+                    </div>
+                    <button type="button" onclick="openDocModal('offer')" class="street-btn w-full py-3 px-4 bg-slate90 hover:bg-olive90 text-cassette font-street text-[10px] uppercase">
+                        Открыть оферту
+                    </button>
+                </div>
+
+                <div class="stencil-card-muted p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="font-tape text-base text-chalk mb-1">РЕГЛАМЕНТ №02 // ПРИВАТНОСТЬ</div>
+                        <h3 class="font-bold text-base text-cassette uppercase mb-2">Политика конфиденциальности после релиза</h3>
+                        <p class="text-xs text-chalk mb-5">Правила бережного обращения с данными клиента после завершения этапа.</p>
+                    </div>
+                    <button type="button" onclick="openDocModal('privacy')" class="street-btn w-full py-3 px-4 bg-olive90 hover:bg-slate90 text-cassette font-street text-[10px] uppercase">
+                        Открыть политику
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 7. БРОНЬ И СЕРТИФИКАТ (#page-booking) -->
+        <!-- ===================================================================== -->
+        <section id="page-booking" class="page-view py-14 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto" style="display: none;">
+            <div class="mb-10">
+                <span class="font-tape text-xl text-chalk uppercase tracking-widest">// ОФОРМЛЕНИЕ ДОКУМЕНТА</span>
+                <h1 class="font-street text-2xl sm:text-4xl text-cassette mt-1 mb-3 uppercase">Бронь и Сертификат</h1>
+                <p class="text-xs sm:text-sm text-chalk max-w-2xl">Укажите ФИО, сгенерируйте эпитафию, выберите пакет и сектор — сертификат обновится мгновенно.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Форма бронирования -->
+                <div class="lg:col-span-5 stencil-card-muted p-6 sm:p-7">
+                    <form id="booking-form" class="space-y-5">
+                        <div>
+                            <label for="booking-name" class="block text-xs font-black uppercase text-cassette mb-2">ФИО получателя *</label>
+                            <input type="text" id="booking-name" required value="Кузнецов Илья Сергеевич" oninput="liveUpdateCertificate()" class="w-full px-3.5 py-3 bg-pitch border-2 border-grit text-cassette text-xs sm:text-sm font-bold focus:outline-none focus:border-cassette">
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <label for="booking-epitaph" class="block text-xs font-black uppercase text-cassette">Эпитафия / Послание</label>
+                                <button type="button" onclick="generateRandomEpitaph()" class="street-btn px-2.5 py-1 bg-slate90 hover:bg-olive90 text-cassette font-tape text-base uppercase">
+                                    🎲 Случайная
+                                </button>
+                            </div>
+                            <input type="text" id="booking-epitaph" value="«Ушёл на район, вернусь не скоро»" oninput="liveUpdateCertificate()" class="w-full px-3.5 py-3 bg-pitch border-2 border-grit text-cassette text-xs sm:text-sm font-bold focus:outline-none focus:border-cassette">
+                        </div>
+
+                        <div>
+                            <label for="booking-package-select" class="block text-xs font-black uppercase text-cassette mb-2">Выбор пакета / сборки</label>
+                            <select id="booking-package-select" onchange="liveUpdateCertificate()" class="w-full px-3.5 py-3 bg-pitch border-2 border-grit text-cassette text-xs sm:text-sm font-bold focus:outline-none focus:border-cassette">
+                                <option value="Тариф «Базовый этап» — 9 990 ₽">Тариф «Базовый этап» — 9 990 ₽</option>
+                                <option value="Тариф «Продвинутый финал» — 69 000 ₽" selected>Тариф «Продвинутый финал» — 69 000 ₽</option>
+                                <option value="Тариф «Легендарный уход» — 420 000 ₽">Тариф «Легендарный уход» — 420 000 ₽</option>
+                                <option value="Тариф «Режим бога» — 1 990 000 ₽">Тариф «Режим бога» — 1 990 000 ₽</option>
+                            </select>
+                        </div>
+
+                        <!-- Прикреплённый заказ из каталога -->
+                        <div id="booking-attached-cart-box" class="hidden p-3.5 bg-slab border border-olive90">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="font-tape text-sm uppercase text-cassette">Прикреплённый заказ из каталога:</span>
+                                <button type="button" onclick="clearAttachedCart()" class="text-[10px] uppercase text-chalk hover:text-cassette underline">Очистить</button>
+                            </div>
+                            <div id="booking-attached-cart-text" class="text-xs text-cassette/90"></div>
+                        </div>
+
+                        <div>
+                            <label for="booking-sector" class="block text-xs font-black uppercase text-cassette mb-2">Выбор сектора</label>
+                            <select id="booking-sector" onchange="liveUpdateCertificate()" class="w-full px-3.5 py-3 bg-pitch border-2 border-grit text-cassette text-xs sm:text-sm font-bold focus:outline-none focus:border-cassette">
+                                <option value="Сектор №1 — Кирпичный квартал 90-х">Сектор №1 — Кирпичный квартал 90-х</option>
+                                <option value="Сектор №2 — Бетонный двор тишины">Сектор №2 — Бетонный двор тишины</option>
+                                <option value="Сектор №3 — Кассетный архив">Сектор №3 — Кассетный архив</option>
+                                <option value="Сектор №4 — Панорамный горизонт">Сектор №4 — Панорамный горизонт</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="street-btn w-full py-3.5 px-5 bg-rust hover:bg-rustdeep text-cassette font-street text-xs uppercase">
+                            Зафиксировать сертификат
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Живой печатный сертификат со штрихкодом и печатью -->
+                <div class="lg:col-span-7">
+                    <div id="printable-certificate" class="bg-cassette text-pitch border-4 border-rustdeep p-5 sm:p-8 shadow-xl">
+                        <div class="border-2 border-pitch p-4 sm:p-7 bg-[#e4dcd0]">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between border-b-2 border-pitch pb-4 mb-5 gap-3">
+                                <div>
+                                    <div class="font-tape text-base uppercase tracking-widest text-rustdeep">АГЕНТСТВО «ЭТАП ЖИЗНИ»</div>
+                                    <div class="font-street text-xl sm:text-2xl uppercase text-pitch">ОФИЦИАЛЬНЫЙ БЛАНК</div>
+                                </div>
+                                <div class="sm:text-right font-tape">
+                                    <div class="text-sm uppercase text-slate90">РЕГ. НОМЕР</div>
+                                    <div id="cert-doc-id" class="text-2xl font-bold text-pitch">EJ-90-7742</div>
+                                </div>
+                            </div>
+
+                            <div class="text-center mb-6">
+                                <h2 class="font-street text-2xl sm:text-3xl uppercase text-pitch">СЕРТИФИКАТ</h2>
+                                <p class="font-tape text-lg uppercase text-slate90">НА БЕССРОЧНОЕ ЗАКРЫТИЕ ЭТАПА</p>
+                            </div>
+
+                            <div class="bg-cassette/80 border-2 border-pitch p-5 mb-6 text-center">
+                                <div class="font-tape text-base uppercase text-slate90 mb-1">ВЫДАН НА ИМЯ:</div>
+                                <div id="cert-holder-name" class="font-street text-xl sm:text-2xl text-pitch border-b-2 border-pitch inline-block px-4 pb-1 mb-3">
+                                    Кузнецов Илья Сергеевич
+                                </div>
+                                <div class="space-y-1.5 text-xs sm:text-sm text-pitch">
+                                    <div>Пакет: <strong id="cert-holder-package">Тариф «Продвинутый финал» — 69 000 ₽</strong></div>
+                                    <div id="cert-holder-cart-line" class="hidden">Заказ из каталога: <strong id="cert-holder-cart"></strong></div>
+                                    <div>Сектор: <strong id="cert-holder-sector">Сектор №1 — Кирпичный квартал 90-х</strong></div>
+                                    <div class="pt-2 font-bold italic text-sm sm:text-base text-rustdeep" id="cert-holder-epitaph">«Ушёл на район, вернусь не скоро»</div>
+                                </div>
+                            </div>
+
+                            <!-- Штрихкод + круглая печать -->
+                            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 pt-2">
+                                <div class="w-full sm:w-56">
+                                    <div class="cert-barcode w-full mb-1" aria-hidden="true"></div>
+                                    <div id="cert-barcode-caption" class="font-tape text-xs tracking-widest uppercase text-slate90">ID: EJ-90-7742 // 90-ARCHIVE</div>
+                                </div>
+
+                                <div class="w-24 h-24 rounded-full border-2 border-rust flex items-center justify-center -rotate-12 p-1 self-end shrink-0">
+                                    <div class="w-full h-full rounded-full border border-dashed border-rust flex flex-col items-center justify-center text-center">
+                                        <span class="font-tape text-xs leading-tight font-bold uppercase text-rustdeep">ПЕЧАТЬ<br>ЭТАП<br>ЗАКРЫТ</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-5 flex flex-col sm:flex-row gap-3">
+                        <button type="button" onclick="window.print()" class="street-btn flex-1 py-3.5 px-5 bg-rust hover:bg-rustdeep text-cassette font-street text-xs uppercase">
+                            Печать сертификата
+                        </button>
+                        <button type="button" onclick="copyCertificateData()" class="street-btn flex-1 py-3.5 px-5 bg-slate90 hover:bg-olive90 text-cassette font-street text-xs uppercase">
+                            Копировать данные
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 8. ПОДВАЛ С ОБЯЗАТЕЛЬНЫМИ РЕКВИЗИТАМИ -->
+    <footer class="relative z-10 border-t-2 border-grit bg-concrete tracksuit-stripe-top pt-12 pb-10 px-4 sm:px-6 lg:px-8 mt-auto">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-grit">
+                <div>
+                    <div class="font-street text-base text-cassette uppercase mb-2">ЭТАП ЖИЗНИ</div>
+                    <p class="text-xs text-chalk leading-relaxed max-w-xs">
+                        Уличный проект в приглушённой палитре 90-х о закрытии этапов, дедлайнов и шума на районе.
+                    </p>
+                </div>
+
+                <div>
+                    <div class="font-street text-xs text-cassette uppercase mb-3">Навигация</div>
+                    <div class="grid grid-cols-2 gap-2 text-xs font-bold text-chalk">
+                        <button type="button" onclick="navigateTo('home')" class="text-left hover:text-cassette">Главная</button>
+                        <button type="button" onclick="navigateTo('catalog')" class="text-left hover:text-cassette">Каталог атрибутики</button>
+                        <button type="button" onclick="navigateTo('tariffs')" class="text-left hover:text-cassette">Тарифы</button>
+                        <button type="button" onclick="navigateTo('faq')" class="text-left hover:text-cassette">FAQ и Документы</button>
+                        <button type="button" onclick="navigateTo('builder')" class="text-left hover:text-cassette">Конструктор</button>
+                        <button type="button" onclick="navigateTo('booking')" class="text-left hover:text-cassette">Бронь и Сертификат</button>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="font-street text-xs text-cassette uppercase mb-3">Контакты и реквизиты</div>
+                    <p class="text-xs text-chalk mb-1.5">Круглосуточная линия тишины: <a href="tel:79995605626" class="text-cassette font-bold hover:underline">79995605626</a></p>
+                    <p class="text-xs text-chalk mb-1.5">Владелец: <span class="text-cassette font-bold">Фокина Екатерина Валерьевна</span></p>
+                    <p class="text-xs text-chalk">Локация: <span class="text-cassette font-bold">ГАПОУ СО «ТЛК им. Н. И. Кузнецова»</span></p>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-chalk">
+                <div>© 2026 ООО Этап жизни. Все права зарезервированы за вечностью.</div>
+                <div class="font-tape text-base uppercase text-cassette/80">90-STYLE // FADED PALETTE</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- МОДАЛЬНОЕ ОКНО «SOS БРИГАДА» -->
+    <div id="sos-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-pitch/95 backdrop-blur-sm">
+        <div class="stencil-card w-full max-w-md p-6 sm:p-8 text-center">
+            <div class="inline-block px-3 py-1 bg-rust text-cassette font-street text-[10px] uppercase mb-4">
+                ЭКСТРЕННЫЙ ВЫЕЗД
+            </div>
+            <h3 class="font-street text-xl sm:text-2xl text-cassette uppercase mb-2">SOS Бригада</h3>
+            <p class="text-xs text-chalk mb-6">База: ГАПОУ СО «ТЛК им. Н. И. Кузнецова»</p>
+
+            <div class="p-5 bg-pitch border-2 border-grit mb-6">
+                <div id="sos-countdown-wrapper">
+                    <div class="font-tape text-base uppercase text-chalk mb-1">ДО ПРИБЫТИЯ:</div>
+                    <div id="sos-countdown" class="font-street text-4xl sm:text-5xl text-cassette my-2">00:05</div>
+                </div>
+                <div id="sos-status-text" class="text-xs sm:text-sm font-bold text-cassette mt-2">
+                    Поднимаем экипаж и выводим сигнал...
+                </div>
+            </div>
+
+            <button type="button" onclick="cancelEmergencyBrigade()" class="street-btn w-full py-3 px-4 bg-slate90 hover:bg-olive90 text-cassette font-street text-xs uppercase">
+                Отбой бригады
+            </button>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО ПАСХАЛКИ (5 КЛИКОВ ПО ЛОГОТИПУ) -->
+    <div id="easter-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-pitch/95 backdrop-blur-sm">
+        <div class="stencil-card w-full max-w-md p-6 sm:p-8 text-center">
+            <div class="inline-block px-3 py-1 bg-olive90 text-cassette font-street text-[10px] uppercase mb-4">
+                СЕКРЕТНАЯ ПАСХАЛКА 90-Х
+            </div>
+            <h3 class="font-street text-lg sm:text-xl text-cassette uppercase mb-3">Свой с района найден</h3>
+            <p class="text-xs text-chalk mb-5 leading-relaxed">
+                За 5 быстрых кликов по логотипу открыт закрытый промокод для студентов и друзей агентства:
+            </p>
+            <div class="p-4 bg-pitch border-2 border-cassette mb-6">
+                <span class="font-street text-xl sm:text-2xl text-cassette tracking-wider">СТУДЕНТ-2026</span>
+            </div>
+            <button type="button" onclick="closeEasterModal()" class="street-btn w-full py-3 px-4 bg-rust hover:bg-rustdeep text-cassette font-street text-xs uppercase">
+                Забрать код
+            </button>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО ДОКУМЕНТОВ -->
+    <div id="doc-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-pitch/90 backdrop-blur-sm">
+        <div class="stencil-card w-full max-w-2xl p-6 sm:p-8 max-h-[85vh] flex flex-col">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b-2 border-grit">
+                <h3 id="doc-modal-title" class="font-street text-base sm:text-lg text-cassette uppercase">Документ</h3>
+                <button type="button" onclick="closeDocModal()" class="street-btn w-8 h-8 bg-slate90 hover:bg-rust text-cassette font-bold flex items-center justify-center">✕</button>
+            </div>
+            <div id="doc-modal-body" class="text-xs sm:text-sm text-cassette/90 leading-relaxed space-y-3 overflow-y-auto pr-1"></div>
+            <div class="pt-4 mt-4 border-t border-grit flex justify-end">
+                <button type="button" onclick="closeDocModal()" class="street-btn px-5 py-2.5 bg-rust hover:bg-rustdeep text-cassette font-street text-[10px] uppercase">
+                    Закрыть
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST УВЕДОМЛЕНИЕ -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 max-w-xs bg-slate90 text-cassette border-2 border-cassette px-4 py-3 shadow-xl transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="flex items-center gap-2.5">
+            <span class="font-street text-sm text-cassette">!</span>
+            <span id="toast-message" class="text-xs font-black uppercase">Уведомление</span>
+        </div>
+    </div>
+
+    <script>
+        // =====================================================================
+        // 1. МАРШРУТИЗАТОР РАЗДЕЛОВ (display: block / display: none + hidden)
+        // =====================================================================
+        const validRoutes = ['home', 'tariffs', 'builder', 'catalog', 'faq', 'booking'];
+
+        function navigateTo(route) {
+            const targetRoute = validRoutes.includes(route) ? route : 'home';
+
+            validRoutes.forEach(r => {
+                const section = document.getElementById(`page-${r}`);
+                if (section) {
+                    if (r === targetRoute) {
+                        section.classList.remove('hidden');
+                        section.style.display = 'block';
+                    } else {
+                        section.classList.add('hidden');
+                        section.style.display = 'none';
+                    }
+                }
+            });
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                const active = link.getAttribute('data-route') === targetRoute;
+                link.classList.toggle('bg-rust', active);
+                link.classList.toggle('text-cassette', active);
+                link.classList.toggle('text-chalk', !active);
+            });
+
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                const active = link.getAttribute('data-route') === targetRoute;
+                link.classList.toggle('bg-rust', active);
+                link.classList.toggle('text-cassette', active);
+                link.classList.toggle('text-chalk', !active);
+            });
+
+            closeMobileMenu();
+            if (window.location.hash !== `#${targetRoute}`) {
+                try {
+                    history.replaceState(null, '', `#${targetRoute}`);
+                } catch (e) {
+                    window.location.hash = targetRoute;
+                }
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function handleNavClick(event, route) {
+            if (event) event.preventDefault();
+            navigateTo(route);
+            return false;
+        }
+
+        function handleHashChange() {
+            const hash = (window.location.hash || '').replace('#', '').trim();
+            navigateTo(validRoutes.includes(hash) ? hash : 'home');
+        }
+
+        window.addEventListener('hashchange', handleHashChange);
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const burgerOpen = document.getElementById('burger-icon-open');
+        const burgerClose = document.getElementById('burger-icon-close');
+
+        if (mobileMenuBtn && mobileMenu && burgerOpen && burgerClose) {
+            mobileMenuBtn.addEventListener('click', () => {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                if (isHidden) {
+                    mobileMenu.classList.remove('hidden');
+                    burgerOpen.classList.add('hidden');
+                    burgerClose.classList.remove('hidden');
+                } else {
+                    closeMobileMenu();
+                }
+            });
+        }
+
+        function closeMobileMenu() {
+            if (mobileMenu) mobileMenu.classList.add('hidden');
+            if (burgerOpen) burgerOpen.classList.remove('hidden');
+            if (burgerClose) burgerClose.classList.add('hidden');
+        }
+
+        // =====================================================================
+        // 2. ПАСХАЛКА: 5 БЫСТРЫХ КЛИКОВ ПО ЛОГОТИПУ (СТУДЕНТ-2026)
+        // =====================================================================
+        let logoClickTimestamps = [];
+
+        function handleLogoSecretClick() {
+            const now = Date.now();
+            logoClickTimestamps = logoClickTimestamps.filter(t => now - t <= 1600);
+            logoClickTimestamps.push(now);
+
+            if (logoClickTimestamps.length >= 5) {
+                logoClickTimestamps = [];
+                const modal = document.getElementById('easter-modal');
+                if (modal) {
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                }
+            } else {
+                navigateTo('home');
+            }
+        }
+
+        function closeEasterModal() {
+            const modal = document.getElementById('easter-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+            showToast('Промокод СТУДЕНТ-2026 активирован');
+        }
+
+        // =====================================================================
+        // 3. ТЕСТ «ИНДЕКС ВЫГОРАНИЯ» (4 ВОПРОСА)
+        // =====================================================================
+        const burnoutQuestions = [
+            {
+                id: 'b1',
+                question: '1. Сколько открытых вкладок висит прямо сейчас?',
+                options: [
+                    { label: 'До 10 — держу под контролем', points: 5 },
+                    { label: 'Больше 40 — боюсь закрывать', points: 25 }
+                ]
+            },
+            {
+                id: 'b2',
+                question: '2. Как часто звонят «на минутку» в нерабочее время?',
+                options: [
+                    { label: 'Редко, по делу', points: 5 },
+                    { label: 'Почти каждый вечер', points: 25 }
+                ]
+            },
+            {
+                id: 'b3',
+                question: '3. Что хочется сделать с долгими хвостами?',
+                options: [
+                    { label: 'Спокойно закрыть по плану', points: 10 },
+                    { label: 'Уйти в оффлайн и не отсвечивать', points: 25 }
+                ]
+            },
+            {
+                id: 'b4',
+                question: '4. Какой формат отдыха ближе сегодня?',
+                options: [
+                    { label: 'Тихий вечер в своём темпе', points: 10 },
+                    { label: 'Полная перезагрузка с размахом', points: 25 }
+                ]
+            }
+        ];
+
+        const burnoutAnswers = {};
+        let recommendedBurnoutTariff = 'Тариф «Продвинутый финал» — 69 000 ₽';
+
+        function renderBurnoutQuiz() {
+            const container = document.getElementById('burnout-quiz-container');
+            if (!container) return;
+
+            container.innerHTML = burnoutQuestions.map(q => `
+                <div class="p-4 bg-slab border border-grit space-y-2.5">
+                    <div class="text-xs font-black uppercase text-cassette">${q.question}</div>
+                    ${q.options.map((opt, idx) => {
+                        const selected = burnoutAnswers[q.id] === idx;
+                        return `
+                            <button type="button" onclick="selectBurnoutAnswer('${q.id}', ${idx})" class="w-full text-left p-2.5 border text-xs transition-colors ${selected ? 'bg-rust border-cassette text-cassette font-bold' : 'bg-pitch border-grit text-chalk hover:text-cassette'}">
+                                ▸ ${opt.label}
+                            </button>
+                        `;
+                    }).join('')}
+                </div>
+            `).join('');
+
+            updateBurnoutScore();
+        }
+
+        function selectBurnoutAnswer(qId, idx) {
+            burnoutAnswers[qId] = idx;
+            renderBurnoutQuiz();
+        }
+
+        function updateBurnoutScore() {
+            const displayEl = document.getElementById('burnout-percent-display');
+            const titleEl = document.getElementById('burnout-verdict-title');
+            const recEl = document.getElementById('burnout-recommendation-text');
+            if (!displayEl || !titleEl || !recEl) return;
+
+            let sum = 0;
+            Object.keys(burnoutAnswers).forEach(qId => {
+                const q = burnoutQuestions.find(item => item.id === qId);
+                if (q) {
+                    const opt = q.options[burnoutAnswers[qId]];
+                    if (opt) sum += opt.points;
+                }
+            });
+
+            const percent = Math.min(100, sum);
+            displayEl.innerText = `${percent}%`;
+
+            if (percent < 30) {
+                titleEl.innerText = `Индекс выгорания ${percent}% — бодрый уличный тонус`;
+                recommendedBurnoutTariff = 'Тариф «Базовый этап» — 9 990 ₽';
+            } else if (percent < 65) {
+                titleEl.innerText = `Индекс выгорания ${percent}% — пора закрывать хвосты`;
+                recommendedBurnoutTariff = 'Тариф «Продвинутый финал» — 69 000 ₽';
+            } else if (percent < 90) {
+                titleEl.innerText = `Индекс выгорания ${percent}% — нужен громкий выход`;
+                recommendedBurnoutTariff = 'Тариф «Легендарный уход» — 420 000 ₽';
+            } else {
+                titleEl.innerText = `Индекс выгорания ${percent}% — критический режим, нужен монолит`;
+                recommendedBurnoutTariff = 'Тариф «Режим бога» — 1 990 000 ₽';
+            }
+
+            recEl.innerText = `Рекомендуемый вариант: ${recommendedBurnoutTariff}.`;
+        }
+
+        function transferBurnoutTariffToBooking() {
+            setCustomBookingOption(recommendedBurnoutTariff);
+            navigateTo('booking');
+            showToast('Тариф по тесту выгорания перенесён в бронь');
+        }
+
+        // =====================================================================
+        // 4. КОНСТРУКТОР И WEB AUDIO СИНТЕЗАТОР
+        // =====================================================================
+        function updateBuilder() {
+            const summaryList = document.getElementById('builder-summary-list');
+            const totalEl = document.getElementById('builder-total-price');
+            const noteEl = document.getElementById('builder-director-note');
+            if (!summaryList || !totalEl || !noteEl) return;
+
+            let total = 0;
+            const lines = [];
+
+            const checkedBox = document.querySelector('input[name="builder-box"]:checked');
+            if (checkedBox) {
+                const price = parseInt(checkedBox.value, 10) || 0;
+                total += price;
+                lines.push({ name: checkedBox.getAttribute('data-name') || 'Бокс', price });
+            }
+
+            const musicSelect = document.getElementById('builder-music');
+            if (musicSelect && musicSelect.selectedIndex >= 0) {
+                const opt = musicSelect.options[musicSelect.selectedIndex];
+                const mPrice = parseInt(opt.value, 10) || 0;
+                total += mPrice;
+                lines.push({ name: `Саундтрек: ${opt.getAttribute('data-name') || 'Тишина'}`, price: mPrice });
+            }
+
+            document.querySelectorAll('.builder-addon:checked').forEach(cb => {
+                const aPrice = parseInt(cb.value, 10) || 0;
+                total += aPrice;
+                lines.push({ name: cb.getAttribute('data-name') || 'Опция', price: aPrice });
+            });
+
+            summaryList.innerHTML = lines.map(item => `
+                <div class="flex justify-between items-center gap-2 border-b border-grit pb-1.5">
+                    <span class="truncate">• ${item.name}</span>
+                    <span class="font-tape text-base text-whiteout whitespace-nowrap">${item.price.toLocaleString('ru-RU')} ₽</span>
+                </div>
+            `).join('');
+
+            totalEl.innerText = `${total.toLocaleString('ru-RU')} ₽`;
+
+            if (total < 30000) {
+                noteEl.innerText = '«Сдержанный уличный расклад — чётко и без лишних затрат».';
+            } else if (total < 150000) {
+                noteEl.innerText = '«Плотный набор с выдержанным звуком и уважением квартала».';
+            } else {
+                noteEl.innerText = '«Максимальный вес и масштаб для запоминающегося релиза».';
+            }
+        }
+
+        function playBuilderSoundtrack() {
+            const musicSelect = document.getElementById('builder-music');
+            if (!musicSelect || musicSelect.selectedIndex < 0) return;
+            const soundType = musicSelect.options[musicSelect.selectedIndex].getAttribute('data-sound');
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+
+            if (soundType === 'silence') {
+                showToast('Выбрана «Тишина» — 0 дБ');
+                return;
+            }
+
+            if (!AudioCtx) {
+                showToast(`Саундтрек: ${musicSelect.options[musicSelect.selectedIndex].text}`);
+                return;
+            }
+
+            try {
+                const ctx = new AudioCtx();
+                const now = ctx.currentTime;
+
+                if (soundType === 'trombone') {
+                    [311.13, 293.66, 277.18, 261.63].forEach((freq, idx) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sawtooth';
+                        const start = now + idx * 0.42;
+                        const dur = idx === 3 ? 1.0 : 0.36;
+                        osc.frequency.setValueAtTime(freq, start);
+                        gain.gain.setValueAtTime(0.12, start);
+                        gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(start);
+                        osc.stop(start + dur);
+                    });
+                    showToast('Звучит: Грустный тромбон');
+                } else if (soundType === 'winxp') {
+                    [587.33, 440.00, 392.00, 293.66].forEach((freq, idx) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sine';
+                        const start = now + idx * 0.22;
+                        osc.frequency.setValueAtTime(freq, start);
+                        gain.gain.setValueAtTime(0.15, start);
+                        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.55);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(start);
+                        osc.stop(start + 0.58);
+                    });
+                    showToast('Звучит: Windows XP');
+                } else if (soundType === 'phonk') {
+                    [110.00, 110.00, 130.81, 98.00].forEach((freq, idx) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'square';
+                        const start = now + idx * 0.19;
+                        osc.frequency.setValueAtTime(freq, start);
+                        gain.gain.setValueAtTime(0.11, start);
+                        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.16);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(start);
+                        osc.stop(start + 0.17);
+                    });
+                    showToast('Звучит: Фонк');
+                } else if (soundType === 'orchestra') {
+                    [73.42, 110.00, 146.83, 220.00].forEach(freq => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now);
+                        gain.gain.setValueAtTime(0.11, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 1.5);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now);
+                        osc.stop(now + 1.55);
+                    });
+                    showToast('Звучит: Оркестр');
+                }
+            } catch (e) {
+                showToast('Синтезатор готов');
+            }
+        }
+
+        function transferBuilderToCertificate() {
+            const totalEl = document.getElementById('builder-total-price');
+            const boxEl = document.querySelector('input[name="builder-box"]:checked');
+            const boxName = boxEl ? boxEl.getAttribute('data-name') : 'Сборка';
+            const totalText = totalEl ? totalEl.innerText : '5 000 ₽';
+            setCustomBookingOption(`${boxName} — ${totalText}`);
+            navigateTo('booking');
+            showToast('Сборка перенесена в сертификат');
+        }
+
+        // =====================================================================
+        // 5. КАТАЛОГ АТРИБУТИКИ (6 ТОВАРОВ С SVG И КОРЗИНОЙ)
+        // =====================================================================
+        const catalogProducts = [
+            {
+                id: 'brick-slab',
+                category: 'monuments',
+                categoryLabel: 'Плиты',
+                title: 'Плита «Кирпичный рубеж»',
+                desc: 'Тёмная памятная плита с гравировкой завершения текущего этапа.',
+                price: 14500,
+                svg: `<svg viewBox="0 0 120 120" class="w-20 h-20 stroke-white fill-none" stroke-width="2.2">
+                        <polygon points="60,18 78,38 78,94 42,94 42,38"/>
+                        <rect x="30" y="94" width="60" height="9"/>
+                      </svg>`
+            },
+            {
+                id: 'qr-memorial',
+                category: 'monuments',
+                categoryLabel: 'Плиты',
+                title: 'Плита с QR-архивом',
+                desc: 'Табличка со сканируемым кодом на памятный плейлист и заметки.',
+                price: 11900,
+                svg: `<svg viewBox="0 0 120 120" class="w-20 h-20 stroke-white fill-none" stroke-width="2.2">
+                        <rect x="26" y="26" width="68" height="68"/>
+                        <rect x="36" y="36" width="16" height="16"/>
+                        <rect x="68" y="36" width="16" height="16"/>
+                        <rect x="36" y="68" width="16" height="16"/>
+                      </svg>`
+            },
+            {
+                id: 'street-tracksuit',
+                category: 'textile',
+                categoryLabel: 'Одежда',
+                title: 'Олимпийка «Квартал 90»',
+                desc: 'Плотная олимпийка с полосами по рукавам в приглушённом стиле.',
+                price: 9400,
+                svg: `<svg viewBox="0 0 120 120" class="w-20 h-20 stroke-white fill-none" stroke-width="2.2">
+                        <path d="M40,30 L60,22 L80,30 L98,48 L88,60 L78,50 L78,95 L42,95 L42,50 L32,60 L22,48 Z"/>
+                      </svg>`
+            },
+            {
+                id: 'retro-cap',
+                category: 'textile',
+                categoryLabel: 'Одежда',
+                title: 'Кепка «Тихий выход»',
+                desc: 'Уличная кепка с вышивкой для прогулок после закрытия всех задач.',
+                price: 5200,
+                svg: `<svg viewBox="0 0 120 120" class="w-20 h-20 stroke-white fill-none" stroke-width="2.2">
+                        <path d="M30,66 C30,42 90,42 90,66 Z"/>
+                        <line x1="22" y1="66" x2="102" y2="70"/>
+                      </svg>`
+            },
+            {
+                id: 'cassette-token',
+                category: 'digital',
+                categoryLabel: 'Цифра',
+                title: 'Кассета «Чистый эфир»',
+                desc: 'Цифровой ключ и обложка для символического обнуления лишнего шума.',
+                price: 7500,
+                svg: `<svg viewBox="0 0 120 120" class="w-20 h-20 stroke-white fill-none" stroke-width="2.2">
+                        <rect x="24" y="36" width="72" height="48"/>
+                        <circle cx="46" cy="58" r="7"/>
+                        <circle cx="74" cy="58" r="7"/>
+                      </svg>`
+            },
+            {
+                id: 'auto-reply-pack',
+                category: 'digital',
+                categoryLabel: 'Цифра',
+                title: 'Пакет «Оффлайн-двойник»',
+                desc: 'Набор шаблонов вежливых автоответов на время вашего отпуска от сети.',
+                price: 6800,
+                svg: `<svg viewBox="0 0 120 120" class="w-20 h-20 stroke-white fill-none" stroke-width="2.2">
+                        <rect x="26" y="28" width="68" height="52"/>
+                        <polygon points="46,80 58,80 42,96"/>
+                      </svg>`
+            }
+        ];
+
+        let cart = [];
+
+        function renderCatalog(filter = 'all') {
+            const grid = document.getElementById('catalog-grid');
+            if (!grid) return;
+
+            const items = filter === 'all'
+                ? catalogProducts
+                : catalogProducts.filter(p => p.category === filter);
+
+            grid.innerHTML = items.map(product => `
+                <div class="stencil-card-muted p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-tape text-sm px-2 py-0.5 bg-slate90 border border-grit text-cassette uppercase">${product.categoryLabel}</span>
+                            <span class="font-tape text-lg font-bold text-cassette">${product.price.toLocaleString('ru-RU')} ₽</span>
+                        </div>
+                        <div class="h-32 bg-pitch border border-grit flex items-center justify-center mb-4">
+                            ${product.svg}
+                        </div>
+                        <h3 class="font-bold text-sm text-cassette uppercase mb-1.5">${product.title}</h3>
+                        <p class="text-xs text-chalk leading-relaxed mb-5">${product.desc}</p>
+                    </div>
+                    <button type="button" onclick="addToCart('${product.id}')" class="street-btn w-full py-2.5 px-3 bg-rust hover:bg-rustdeep text-cassette font-street text-[10px] uppercase">
+                        Добавить в корзину
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function filterCatalog(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                const active = btn.getAttribute('data-cat') === category;
+                btn.classList.toggle('bg-rust', active);
+                btn.classList.toggle('text-cassette', active);
+                btn.classList.toggle('bg-slab', !active);
+                btn.classList.toggle('text-chalk', !active);
+            });
+            renderCatalog(category);
+        }
+
+        function addToCart(productId) {
+            const product = catalogProducts.find(p => p.id === productId);
+            if (!product) return;
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            updateCartUI();
+            showToast(`Добавлено: ${product.title}`);
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartUI();
+            showToast('Товар удалён из корзины');
+        }
+
+        function updateCartUI() {
+            const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalSum = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+            const headerCount = document.getElementById('header-cart-count');
+            const badgeEl = document.getElementById('cart-items-badge');
+            const totalEl = document.getElementById('cart-total-price');
+            const navBadge = document.getElementById('nav-cart-badge');
+            const container = document.getElementById('cart-items-container');
+            const checkoutBtn = document.getElementById('checkout-cart-btn');
+
+            if (headerCount) headerCount.innerText = totalCount;
+            if (badgeEl) badgeEl.innerText = `${totalCount} шт.`;
+            if (totalEl) totalEl.innerText = `${totalSum.toLocaleString('ru-RU')} ₽`;
+
+            if (navBadge) {
+                if (totalCount > 0) {
+                    navBadge.innerText = totalCount;
+                    navBadge.classList.remove('hidden');
+                } else {
+                    navBadge.classList.add('hidden');
+                }
+            }
+
+            if (container && checkoutBtn) {
+                if (cart.length === 0) {
+                    container.innerHTML = `<div class="text-xs text-chalk text-center py-8">Корзина пока пуста.</div>`;
+                    checkoutBtn.disabled = true;
+                } else {
+                    checkoutBtn.disabled = false;
+                    container.innerHTML = cart.map(item => `
+                        <div class="p-3 bg-slab border border-grit flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="text-xs font-bold text-whiteout truncate">${item.title}</div>
+                                <div class="font-tape text-sm text-chalk">${item.qty} шт. × ${item.price.toLocaleString('ru-RU')} ₽</div>
+                            </div>
+                            <button type="button" onclick="removeFromCart('${item.id}')" class="w-7 h-7 bg-pitch border border-grit hover:bg-rust text-xs text-whiteout shrink-0" title="Удалить">✕</button>
+                        </div>
+                    `).join('');
+                }
+            }
+        }
+
+        function checkoutCartToCertificate() {
+            if (cart.length === 0) return;
+            const totalSum = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            const names = cart.map(item => `${item.title} (${item.qty} шт.)`).join(', ');
+            const summaryText = `${names} — ${totalSum.toLocaleString('ru-RU')} ₽`;
+
+            const box = document.getElementById('booking-attached-cart-box');
+            const textEl = document.getElementById('booking-attached-cart-text');
+            const certLine = document.getElementById('cert-holder-cart-line');
+            const certCart = document.getElementById('cert-holder-cart');
+
+            if (box) box.classList.remove('hidden');
+            if (textEl) textEl.innerText = summaryText;
+            if (certLine) certLine.classList.remove('hidden');
+            if (certCart) certCart.innerText = summaryText;
+
+            navigateTo('booking');
+            showToast('Заказ перенесён в сертификат');
+        }
+
+        function clearAttachedCart() {
+            const box = document.getElementById('booking-attached-cart-box');
+            const textEl = document.getElementById('booking-attached-cart-text');
+            const certLine = document.getElementById('cert-holder-cart-line');
+            const certCart = document.getElementById('cert-holder-cart');
+
+            if (box) box.classList.add('hidden');
+            if (textEl) textEl.innerText = '';
+            if (certLine) certLine.classList.add('hidden');
+            if (certCart) certCart.innerText = '';
+        }
+
+        // =====================================================================
+        // 6. FAQ И МОДАЛЬНЫЕ ОКНА ДОКУМЕНТОВ
+        // =====================================================================
+        function toggleFaq(btn) {
+            const item = btn ? btn.closest('.stencil-card-muted') : null;
+            if (!item) return;
+            const content = item.querySelector('.faq-content');
+            const icon = item.querySelector('.faq-icon');
+            if (!content || !icon) return;
+
+            const willOpen = content.classList.contains('hidden');
+            content.classList.toggle('hidden', !willOpen);
+            icon.innerText = willOpen ? '−' : '+';
+        }
+
+        const agencyDocuments = {
+            offer: {
+                title: 'Публичная оферта на вечность',
+                body: `
+                    <p><strong>1. Предмет оферты.</strong> Агентство «Этап жизни» предоставляет услуги по бессрочному оформлению сертификата и проведению церемонии закрытия этапа по выбранному тарифу или сборке.</p>
+                    <p><strong>2. Порядок активации.</strong> Сертификат действует бессрочно с момента фиксации данных и может быть использован в удобный для клиента момент.</p>
+                    <p><strong>3. Регламент тишины.</strong> По завершении выбранного этапа стороны соблюдают оговорённый режим спокойствия и отсутствия лишних звонков.</p>
+                `
+            },
+            privacy: {
+                title: 'Политика конфиденциальности после релиза',
+                body: `
+                    <p><strong>1. Бережность сведений.</strong> ФИО получателя, выбранная эпитафия и параметры сектора формируют бланк сертификата и не разглашаются третьим лицам.</p>
+                    <p><strong>2. Послерелейзный режим.</strong> После закрытия этапа данные хранятся строго в рамках зафиксированного бланка и не используются для навязчивых рассылок.</p>
+                `
+            }
+        };
+
+        function openDocModal(docKey) {
+            const doc = agencyDocuments[docKey];
+            const modal = document.getElementById('doc-modal');
+            const titleEl = document.getElementById('doc-modal-title');
+            const bodyEl = document.getElementById('doc-modal-body');
+            if (!doc || !modal || !titleEl || !bodyEl) return;
+
+            titleEl.innerText = doc.title;
+            bodyEl.innerHTML = doc.body;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeDocModal() {
+            const modal = document.getElementById('doc-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        // =====================================================================
+        // 7. БРОНЬ, ЭПИТАФИИ И СЕРТИФИКАТ
+        // =====================================================================
+        const epitaphBank = [
+            '«Ушёл на район, вернусь не скоро»',
+            '«Все задачи закрыты — пора в тишину»',
+            '«Кассета доиграна, начинаю новую сторону»',
+            '«На связи только по важным делам»',
+            '«Отошёл от суеты к кирпичному двору»',
+            '«Хвосты подтянуты, этап завершён»'
+        ];
+
+        function generateRandomEpitaph() {
+            const input = document.getElementById('booking-epitaph');
+            if (!input) return;
+            const candidates = epitaphBank.filter(item => item !== input.value);
+            input.value = candidates[Math.floor(Math.random() * candidates.length)];
+            liveUpdateCertificate();
+            showToast('Сгенерирована новая эпитафия');
+        }
+
+        function setCustomBookingOption(labelText) {
+            const select = document.getElementById('booking-package-select');
+            if (!select) return;
+            let customOpt = document.getElementById('custom-booking-option');
+            if (!customOpt) {
+                customOpt = document.createElement('option');
+                customOpt.id = 'custom-booking-option';
+                select.insertBefore(customOpt, select.firstChild);
+            }
+            customOpt.value = labelText;
+            customOpt.innerText = labelText;
+            select.value = labelText;
+            liveUpdateCertificate();
+        }
+
+        function selectTariffAndBook(tariffName, price) {
+            setCustomBookingOption(`Тариф «${tariffName}» — ${price.toLocaleString('ru-RU')} ₽`);
+            navigateTo('booking');
+            showToast(`Выбран тариф: ${tariffName}`);
+        }
+
+        function liveUpdateCertificate() {
+            const nameInput = document.getElementById('booking-name');
+            const epitaphInput = document.getElementById('booking-epitaph');
+            const pkgSelect = document.getElementById('booking-package-select');
+            const sectorSelect = document.getElementById('booking-sector');
+
+            const certName = document.getElementById('cert-holder-name');
+            const certEpitaph = document.getElementById('cert-holder-epitaph');
+            const certPkg = document.getElementById('cert-holder-package');
+            const certSector = document.getElementById('cert-holder-sector');
+
+            if (certName && nameInput) {
+                certName.innerText = nameInput.value.trim() || 'Получатель сертификата';
+            }
+            if (certEpitaph && epitaphInput) {
+                certEpitaph.innerText = epitaphInput.value.trim() || '«Этап завершён»';
+            }
+            if (certPkg && pkgSelect) {
+                certPkg.innerText = pkgSelect.value;
+            }
+            if (certSector && sectorSelect) {
+                certSector.innerText = sectorSelect.value;
+            }
+        }
+
+        const bookingForm = document.getElementById('booking-form');
+        if (bookingForm) {
+            bookingForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                liveUpdateCertificate();
+                const code = `EJ-90-${Math.floor(1000 + Math.random() * 9000)}`;
+                const docIdEl = document.getElementById('cert-doc-id');
+                const barcodeCaptionEl = document.getElementById('cert-barcode-caption');
+                if (docIdEl) docIdEl.innerText = code;
+                if (barcodeCaptionEl) barcodeCaptionEl.innerText = `ID: ${code} // 90-ARCHIVE`;
+                showToast(`Сертификат ${code} зафиксирован`);
+            });
+        }
+
+        function copyCertificateData() {
+            const idEl = document.getElementById('cert-doc-id');
+            const nameEl = document.getElementById('cert-holder-name');
+            const pkgEl = document.getElementById('cert-holder-package');
+            const sectorEl = document.getElementById('cert-holder-sector');
+            const epitaphEl = document.getElementById('cert-holder-epitaph');
+
+            const text = [
+                'Агентство «Этап жизни»',
+                `Номер: ${idEl ? idEl.innerText : 'EJ-90-7742'}`,
+                `ФИО: ${nameEl ? nameEl.innerText : ''}`,
+                `Пакет: ${pkgEl ? pkgEl.innerText : ''}`,
+                `Сектор: ${sectorEl ? sectorEl.innerText : ''}`,
+                `Эпитафия: ${epitaphEl ? epitaphEl.innerText : ''}`
+            ].join(' | ');
+
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+            } catch (e) {}
+            document.body.removeChild(ta);
+
+            showToast('Данные сертификата скопированы');
+        }
+
+        // =====================================================================
+        // 8. КНОПКА «SOS БРИГАДА» (5-СЕКУНДНЫЙ ТАЙМЕР + ЗВУК + ОТБОЙ БРИГАДЫ)
+        // =====================================================================
+        let sosIntervalId = null;
+
+        function playSosBeep() {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            try {
+                const ctx = new AudioCtx();
+                const now = ctx.currentTime;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(880, now);
+                osc.frequency.setValueAtTime(660, now + 0.14);
+                gain.gain.setValueAtTime(0.09, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.35);
+            } catch (e) {}
+        }
+
+        function triggerEmergencyDispatch() {
+            clearInterval(sosIntervalId);
+            playSosBeep();
+
+            const modal = document.getElementById('sos-modal');
+            const wrapper = document.getElementById('sos-countdown-wrapper');
+            const countdownEl = document.getElementById('sos-countdown');
+            const statusEl = document.getElementById('sos-status-text');
+
+            if (!modal || !countdownEl || !statusEl) return;
+
+            let secondsLeft = 5;
+            if (wrapper) wrapper.classList.remove('hidden');
+            countdownEl.innerText = '00:05';
+            statusEl.innerText = 'Тревожный сигнал принят. Готовим экипаж...';
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            sosIntervalId = setInterval(() => {
+                secondsLeft -= 1;
+                if (secondsLeft > 0) {
+                    countdownEl.innerText = `00:0${secondsLeft}`;
+                    if (secondsLeft === 3) {
+                        statusEl.innerText = 'Экипаж выехал из ГАПОУ СО «ТЛК им. Н. И. Кузнецова»...';
+                    } else if (secondsLeft === 1) {
+                        statusEl.innerText = 'Почти на месте. Завершаем подготовку...';
+                    }
+                } else {
+                    clearInterval(sosIntervalId);
+                    if (wrapper) wrapper.classList.add('hidden');
+                    statusEl.innerText = 'Бригада на месте. Вы можете нажать «Отбой бригады».';
+                }
+            }, 1000);
+        }
+
+        function cancelEmergencyBrigade() {
+            clearInterval(sosIntervalId);
+            const modal = document.getElementById('sos-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+            showToast('Отбой бригады принят');
+        }
+
+        // =====================================================================
+        // 9. УВЕДОМЛЕНИЯ И ИНИЦИАЛИЗАЦИЯ (initApp)
+        // =====================================================================
+        let toastTimeoutId = null;
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const msgEl = document.getElementById('toast-message');
+            if (!toast || !msgEl) return;
+
+            msgEl.innerText = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeoutId);
+            toastTimeoutId = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 2600);
+        }
+
+        let appInitialized = false;
+
+        function initApp() {
+            const homeEl = document.getElementById('page-home');
+            if (homeEl) {
+                homeEl.classList.remove('hidden');
+                homeEl.style.display = 'block';
+            }
+
+            if (appInitialized) return;
+            appInitialized = true;
+
+            renderBurnoutQuiz();
+            renderCatalog('all');
+            updateBuilder();
+            updateCartUI();
+            liveUpdateCertificate();
+
+            const initialHash = (window.location.hash || '').replace('#', '').trim();
+            if (validRoutes.includes(initialHash) && initialHash !== 'home') {
+                navigateTo(initialHash);
+            } else {
+                navigateTo('home');
+            }
+        }
+
+        initApp();
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
